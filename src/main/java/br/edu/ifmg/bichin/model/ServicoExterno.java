@@ -4,7 +4,12 @@ package br.edu.ifmg.bichin.model;
 public class ServicoExterno extends Servico {
     private double valorTerceirizado;
 
-    public ServicoExterno(int id, String descricao, double valor, double valorTerceirizado) {
+    public ServicoExterno(
+            int id,
+            String descricao,
+            double valor,
+            double valorTerceirizado) {
+
         super(id, descricao, valor);
         this.valorTerceirizado = valorTerceirizado;
     }

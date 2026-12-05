@@ -10,6 +10,8 @@ import br.edu.ifmg.bichin.model.Servico;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+import static br.edu.ifmg.bichin.visao.cmd.EntradaCmd.FORMATO_DATA;
+
 public class UiCmdServicoPrestado {
     private EntradaCmd entrada;
     private ClienteController clienteController;
@@ -33,8 +35,16 @@ public class UiCmdServicoPrestado {
 
         if (!servicos.isEmpty()) {
             System.out.println("Listando todos os serviços prestados de " + inicio + " até " + fim + ": ");
+            System.out.printf("%-4s %-30s %-15s %-15s %-15s\n",
+                    "ID", "Descrição", "Valor cobrado", "Nome pet", "Data");
+
             for (int i = 0; i < servicos.size(); i++) {
-                System.out.println(servicos.get(i).toString());
+                System.out.printf("%-4s %-30s %-15s %-15s %-15s\n",
+                        servicos.get(i).getId(),
+                        servicos.get(i).getServico().getDescricao(),
+                        servicos.get(i).getValorCobrado(),
+                        servicos.get(i).getPet().getNome(),
+                        servicos.get(i).getData());
             }
         } else {
             System.out.println("Nenhum serviço prestado foi realizado no período informado!");
@@ -94,8 +104,18 @@ public class UiCmdServicoPrestado {
 
         if (!pets.isEmpty()) {
             System.out.println("Listando todos os pets de " + nomeDono + ": ");
+            System.out.printf("%-4s %-15s %-30s %-12s %-12s %-15s %-6s\n",
+                    "ID", "Nome", "Cliente", "Espécie", "Raça", "Data nascimento", "Idade");
+
             for (int i = 0; i < pets.size(); i++) {
-                System.out.println(pets.get(i).toString());
+                System.out.printf("%-4s %-15s %-30s %-12s %-12s %-15s %-6s\n",
+                        pets.get(i).getId(),
+                        pets.get(i).getNome(),
+                        pets.get(i).getCliente().getNome(),
+                        pets.get(i).getEspecie().getDescricao(),
+                        pets.get(i).getRaca(),
+                        pets.get(i).getNascimento().format(FORMATO_DATA),
+                        pets.get(i).getIdade());
             }
         } else {
             System.out.println("Nenhum pet cadastrado para o dono " + nomeDono + "!");
@@ -205,8 +225,16 @@ public class UiCmdServicoPrestado {
 
         if (!servicosPrestado.isEmpty()) {
             System.out.println("Listando todos os serviços prestados: ");
+            System.out.printf("%-4s %-30s %-15s %-15s %-15s\n",
+                    "ID", "Descrição", "Valor cobrado", "Nome pet", "Data");
+
             for (int i = 0; i < servicosPrestado.size(); i++) {
-                System.out.println(servicosPrestado.get(i).toString());
+                System.out.printf("%-4s %-30s %-15s %-15s %-15s\n",
+                        servicosPrestado.get(i).getId(),
+                        servicosPrestado.get(i).getServico().getDescricao(),
+                        servicosPrestado.get(i).getValorCobrado(),
+                        servicosPrestado.get(i).getPet().getNome(),
+                        servicosPrestado.get(i).getData().format(FORMATO_DATA));
             }
         } else {
             System.out.println("Nenhum serviço prestado cadastrado!");
@@ -222,8 +250,16 @@ public class UiCmdServicoPrestado {
 
             if (!servicosPrestado.isEmpty()) {
                 System.out.println("Listando todos os serviços prestados do cliente: ");
+                System.out.printf("%-4s %-30s %-15s %-15s %-15s\n",
+                        "ID", "Descrição", "Valor cobrado", "Nome pet", "Data");
+
                 for (int i = 0; i < servicosPrestado.size(); i++) {
-                    System.out.println(servicosPrestado.get(i).toString());
+                    System.out.printf("%-4s %-30s %-15s %-15s %-15s\n",
+                            servicosPrestado.get(i).getId(),
+                            servicosPrestado.get(i).getServico().getDescricao(),
+                            servicosPrestado.get(i).getValorCobrado(),
+                            servicosPrestado.get(i).getPet().getNome(),
+                            servicosPrestado.get(i).getData().format(FORMATO_DATA));
                 }
             } else {
                 System.out.printf("\tCliente [%d] não possui nenhum serviço prestado!\n", id);

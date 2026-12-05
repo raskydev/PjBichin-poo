@@ -10,7 +10,11 @@ public class Cliente {
     public Cliente() {
     }
 
-    public Cliente(int id, String nome, String telefone) {
+    public Cliente(
+            int id,
+            String nome,
+            String telefone) {
+
         this.id = id;
         this.nome = nome;
         this.telefone = telefone;

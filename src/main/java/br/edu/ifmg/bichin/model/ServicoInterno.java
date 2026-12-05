@@ -4,7 +4,12 @@ package br.edu.ifmg.bichin.model;
 public class ServicoInterno extends Servico {
     private String crmv;   // registro do veterinário responsável
 
-    public ServicoInterno(int id, String descricao, double valor, String crmv) {
+    public ServicoInterno(
+            int id,
+            String descricao,
+            double valor,
+            String crmv) {
+
         super(id, descricao, valor);
         this.crmv = crmv;
     }

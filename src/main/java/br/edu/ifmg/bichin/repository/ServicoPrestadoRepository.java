@@ -12,7 +12,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class ServicoPrestadoRepository {
+public class ServicoPrestadoRepository implements Repository<ServicoPrestado> {
     private static final DateTimeFormatter FORMATO_DATA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -23,11 +23,23 @@ public class ServicoPrestadoRepository {
     }
 
 
+    @Override
     public ArrayList<ServicoPrestado> listar() {
         ArrayList<ServicoPrestado> listaServicoPrestado =
                 new ArrayList<ServicoPrestado>(servicoPrestado);
 
         return listaServicoPrestado;
+    }
+
+    @Override
+    public boolean alterar(int id, ServicoPrestado objeto) {
+        for (int i = 0; i < servicoPrestado.size(); i++) {
+            if (servicoPrestado.get(i).getId() == id) {
+                servicoPrestado.set(i, objeto);
+                return true;
+            }
+        }
+        return false;
     }
 
     public void carregarDados(
@@ -68,19 +80,7 @@ public class ServicoPrestadoRepository {
         }
     }
 
-    public ArrayList<ServicoPrestado> buscarPorPeriodo(LocalDate inicio, LocalDate fim) {
-        ArrayList<ServicoPrestado> resultado = new ArrayList<ServicoPrestado>();
-
-        for (int i = 0; i < servicoPrestado.size(); i++) {
-            if (!servicoPrestado.get(i).getData().isBefore(inicio) &&
-                    !servicoPrestado.get(i).getData().isAfter(fim)) {
-
-                resultado.add(servicoPrestado.get(i));
-            }
-        }
-        return resultado;
-    }
-
+    @Override
     public boolean remover(int id) {
         for (int i = 0; i < servicoPrestado.size(); i++) {
             if (servicoPrestado.get(i).getId() == id) {
@@ -91,20 +91,7 @@ public class ServicoPrestadoRepository {
         return false;
     }
 
-    public ArrayList<Pet> buscarBichosPorNomeDono(String nome) {
-        ArrayList<Pet> resultado = new ArrayList<Pet>();
-
-        for (int i = 0; i < servicoPrestado.size(); i++) {
-            Pet p = servicoPrestado.get(i).getPet();
-            if (p.getCliente().getNome().equalsIgnoreCase(nome) &&
-                    !resultado.contains(p)) {
-
-                resultado.add(p);
-            }
-        }
-        return resultado;
-    }
-
+    @Override
     public ServicoPrestado buscarPorId(int id) {
         for (int i = 0; i < servicoPrestado.size(); i++) {
             if (servicoPrestado.get(i).getId() == id) {
@@ -114,29 +101,7 @@ public class ServicoPrestadoRepository {
         return null;
     }
 
-    public ArrayList<ServicoPrestado> buscarPorCliente(Cliente cliente) {
-        ArrayList<ServicoPrestado> resultado = new ArrayList<ServicoPrestado>();
-
-        for (int i = 0; i < servicoPrestado.size(); i++) {
-            if (servicoPrestado.get(i).getPet().getCliente().equals(cliente)) {
-                resultado.add(servicoPrestado.get(i));
-            }
-        }
-        return resultado;
-    }
-
-    public double maiorValorPorCliente(Cliente cliente) {
-        ArrayList<ServicoPrestado> servicosCliente = buscarPorCliente(cliente);
-        double maior = 0;
-
-        for (int i = 0; i < servicosCliente.size(); i++) {
-            if (servicosCliente.get(i).getValorCobrado() > maior) {
-                maior = servicosCliente.get(i).getValorCobrado();
-            }
-        }
-        return maior;
-    }
-
+    @Override
     public void adicionar(ServicoPrestado servicoPrestado) {
         this.servicoPrestado.add(servicoPrestado);
     }
