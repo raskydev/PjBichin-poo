@@ -4,21 +4,20 @@ import br.edu.ifmg.bichin.model.Cliente;
 import br.edu.ifmg.bichin.model.Pet;
 import br.edu.ifmg.bichin.model.Servico;
 import br.edu.ifmg.bichin.model.ServicoPrestado;
-import br.edu.ifmg.bichin.repository.PetRepository;
-import br.edu.ifmg.bichin.repository.ServicoRepository;
+import br.edu.ifmg.bichin.repository.Repository;
 import br.edu.ifmg.bichin.service.ServicoPrestadoService;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class ServicoPrestadoController {
-    private PetRepository repositoryPet;
-    private ServicoRepository repositoryServico;
+    private Repository<Pet> repositoryPet;
+    private Repository<Servico> repositoryServico;
     private ServicoPrestadoService service;
 
     public ServicoPrestadoController(
-            PetRepository repositoryPet,
-            ServicoRepository repositoryServico,
+            Repository<Pet> repositoryPet,
+            Repository<Servico> repositoryServico,
             ServicoPrestadoService service) {
 
         this.repositoryPet = repositoryPet;
@@ -47,8 +46,12 @@ public class ServicoPrestadoController {
     }
 
     // As regras de negócio (data e valor) são validadas no service, que lança exceção se forem violadas
-    public void adicionar(
-            int id, int idServico, int idPet, double valor, LocalDate data) {
+    public void adicionar (
+            int id,
+            int idServico,
+            int idPet,
+            double valor,
+            LocalDate data) {
 
         Pet p = repositoryPet.buscarPorId(idPet);
         Servico s = repositoryServico.buscarPorId(idServico);

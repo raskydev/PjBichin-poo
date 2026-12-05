@@ -3,17 +3,19 @@ package br.edu.ifmg.bichin.controller;
 import br.edu.ifmg.bichin.model.Cliente;
 import br.edu.ifmg.bichin.model.Pet;
 import br.edu.ifmg.bichin.model.Especie;
-import br.edu.ifmg.bichin.repository.ClienteRepository;
-import br.edu.ifmg.bichin.repository.PetRepository;
+import br.edu.ifmg.bichin.repository.Repository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class PetController {
-    private PetRepository repository;
-    private ClienteRepository repositoryCliente;
+    private Repository<Pet> repository;
+    private Repository<Cliente> repositoryCliente;
 
-    public PetController(PetRepository repository, ClienteRepository repositoryCliente) {
+    public PetController(
+            Repository<Pet> repository,
+            Repository<Cliente> repositoryCliente) {
+
         this.repository = repository;
         this.repositoryCliente = repositoryCliente;
     }

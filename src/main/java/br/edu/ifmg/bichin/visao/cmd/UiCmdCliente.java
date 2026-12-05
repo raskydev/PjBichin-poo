@@ -31,8 +31,14 @@ public class UiCmdCliente {
 
         if (!clientes.isEmpty()) {
             System.out.println("Listando todos os clientes existentes: ");
+            System.out.printf("%-4s %-30s %-12s\n",
+                    "ID", "Nome", "Telefone");
+
             for (int i = 0; i < clientes.size(); i++) {
-                System.out.println(clientes.get(i).toString());
+                System.out.printf("%-4s %-30s %-12s\n",
+                        clientes.get(i).getId(),
+                        clientes.get(i).getNome(),
+                        clientes.get(i).getTelefone());
             }
         } else {
             System.out.println("Nenhum cliente cadastrado!");

@@ -8,6 +8,8 @@ import br.edu.ifmg.bichin.model.Pet;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+import static br.edu.ifmg.bichin.visao.cmd.EntradaCmd.FORMATO_DATA;
+
 public class UiCmdPet {
     private EntradaCmd entrada;
     private ClienteController clienteController;
@@ -113,8 +115,18 @@ public class UiCmdPet {
 
         if (!pets.isEmpty()) {
             System.out.println("Listando todos os pets existentes: ");
+            System.out.printf("%-4s %-15s %-30s %-12s %-12s %-15s %-6s\n",
+                    "ID", "Nome", "Cliente", "Espécie", "Raça", "Data nascimento", "Idade");
+
             for (int i = 0; i < pets.size(); i++) {
-                System.out.println(pets.get(i).toString());
+                System.out.printf("%-4s %-15s %-30s %-12s %-12s %-15s %-6s\n",
+                        pets.get(i).getId(),
+                        pets.get(i).getNome(),
+                        pets.get(i).getCliente().getNome(),
+                        pets.get(i).getEspecie().getDescricao(),
+                        pets.get(i).getRaca(),
+                        pets.get(i).getNascimento().format(FORMATO_DATA),
+                        pets.get(i).getIdade());
             }
         } else {
             System.out.println("Nenhum pet cadastrado!");

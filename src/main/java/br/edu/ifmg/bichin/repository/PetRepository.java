@@ -11,8 +11,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class PetRepository {
-    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+public class PetRepository implements Repository<Pet> {
+    private static final DateTimeFormatter FORMATO_DATA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private ArrayList<Pet> pets;
 
@@ -20,6 +21,7 @@ public class PetRepository {
         pets = new ArrayList<Pet>();
     }
 
+    @Override
     public boolean remover(int id) {
         for (int i = 0; i < pets.size(); i++) {
             if (pets.get(i).getId() == id) {
@@ -30,12 +32,14 @@ public class PetRepository {
         return false;
     }
 
+    @Override
     public ArrayList<Pet> listar() {
         ArrayList<Pet> listaPet = new ArrayList<Pet>(pets);
 
         return listaPet;
     }
 
+    @Override
     public void adicionar(Pet pet) {
         pets.add(pet);
     }
@@ -80,6 +84,7 @@ public class PetRepository {
         }
     }
 
+    @Override
     public Pet buscarPorId(int id) {
         for (int i = 0; i < pets.size(); i++) {
             if (pets.get(i).getId() == id) {
@@ -87,6 +92,17 @@ public class PetRepository {
             }
         }
         return null;
+    }
+
+    @Override
+    public boolean alterar(int id, Pet objeto) {
+        for (int i = 0; i < pets.size(); i++) {
+            if (pets.get(i).getId() == id) {
+                pets.set(i, objeto);
+                return true;
+            }
+        }
+        return false;
     }
 
 }

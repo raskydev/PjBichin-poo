@@ -7,7 +7,8 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class ClienteRepository {
+public class ClienteRepository implements Repository<Cliente> {
+
     private ArrayList<Cliente> clientes;
 
     public ClienteRepository() {
@@ -15,16 +16,19 @@ public class ClienteRepository {
     }
 
 
+    @Override
     public void adicionar(Cliente cliente) {
         clientes.add(cliente);
     }
 
+    @Override
     public ArrayList<Cliente> listar() {
         ArrayList<Cliente> listaClientes = new ArrayList<Cliente>(clientes);
 
         return listaClientes;
     }
 
+    @Override
     public Cliente buscarPorId(int id) {
         for (int i = 0; i < clientes.size(); i++) {
             if (clientes.get(i).getId() == id) {
@@ -34,6 +38,7 @@ public class ClienteRepository {
         return null;
     }
 
+    @Override
     public boolean remover(int id) {
         for (int i = 0; i < clientes.size(); i++) {
             if (clientes.get(i).getId() == id) {
@@ -69,6 +74,17 @@ public class ClienteRepository {
                     e
             );
         }
+    }
+
+    @Override
+    public boolean alterar(int id, Cliente objeto) {
+        for (int i = 0; i < clientes.size(); i++) {
+            if (clientes.get(i).getId() == id) {
+                clientes.set(i, objeto);
+                return true;
+            }
+        }
+        return false;
     }
 
 }

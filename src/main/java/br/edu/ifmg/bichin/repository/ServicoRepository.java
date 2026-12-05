@@ -9,13 +9,14 @@ import java.util.Scanner;
 import br.edu.ifmg.bichin.model.ServicoExterno;
 import br.edu.ifmg.bichin.model.ServicoInterno;
 
-public class ServicoRepository {
+public class ServicoRepository implements Repository<Servico> {
     private ArrayList<Servico> servicos;
 
     public ServicoRepository() {
         servicos = new ArrayList<Servico>();
     }
 
+    @Override
     public Servico buscarPorId(int id) {
         for (int i = 0; i < servicos.size(); i++) {
             if (servicos.get(i).getId() == id) {
@@ -25,16 +26,30 @@ public class ServicoRepository {
         return null;
     }
 
+    @Override
     public ArrayList<Servico> listar() {
         ArrayList<Servico> listaServico = new ArrayList<Servico>(servicos);
 
         return listaServico;
     }
 
+    @Override
+    public boolean alterar(int id, Servico objeto) {
+        for (int i = 0; i < servicos.size(); i++) {
+            if (servicos.get(i).getId() == id) {
+                servicos.set(i, objeto);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
     public void adicionar(Servico servico) {
         servicos.add(servico);
     }
 
+    @Override
     public boolean remover(int id) {
         for (int i = 0; i < servicos.size(); i++) {
             if (servicos.get(i).getId() == id) {

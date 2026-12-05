@@ -95,8 +95,14 @@ public class UiCmdServico {
 
         if (!servicos.isEmpty()) {
             System.out.println("Listando todos os serviços existentes: ");
+            System.out.printf("%-4s %-30s %-15s\n",
+                    "ID", "Descrição", "Valor");
+
             for (int i = 0; i < servicos.size(); i++) {
-                System.out.println(servicos.get(i).toString());
+                System.out.printf("%-4s %-30s %-15s\n",
+                        servicos.get(i).getId(),
+                        servicos.get(i).getDescricao(),
+                        servicos.get(i).getValor());
             }
         } else {
             System.out.println("Nenhum serviço cadastrado!");

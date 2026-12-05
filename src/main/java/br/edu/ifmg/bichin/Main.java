@@ -4,10 +4,11 @@ import br.edu.ifmg.bichin.controller.ClienteController;
 import br.edu.ifmg.bichin.controller.PetController;
 import br.edu.ifmg.bichin.controller.ServicoController;
 import br.edu.ifmg.bichin.controller.ServicoPrestadoController;
-import br.edu.ifmg.bichin.repository.ClienteRepository;
-import br.edu.ifmg.bichin.repository.PetRepository;
-import br.edu.ifmg.bichin.repository.ServicoPrestadoRepository;
-import br.edu.ifmg.bichin.repository.ServicoRepository;
+import br.edu.ifmg.bichin.model.Cliente;
+import br.edu.ifmg.bichin.model.Pet;
+import br.edu.ifmg.bichin.model.Servico;
+import br.edu.ifmg.bichin.model.ServicoPrestado;
+import br.edu.ifmg.bichin.repository.*;
 import br.edu.ifmg.bichin.service.ServicoPrestadoService;
 import br.edu.ifmg.bichin.visao.cmd.*;
 
@@ -21,28 +22,46 @@ import br.edu.ifmg.bichin.visao.cmd.*;
 public class Main {
     public static void main(String[] args) {
 
-        // Inicializando os repositórios das classes
-        ClienteRepository clienteRepository =
-                new ClienteRepository();
+        // Repositórios declarados pela interface
+        Repository<Cliente> clienteRepository;
+        Repository<Pet> petRepository;
+        Repository<Servico> servicoRepository;
+        Repository<ServicoPrestado> servicoPrestadoRepository;
 
-        PetRepository petRepository =
-                new PetRepository();
+        try {
+            // ---- Persistência em ArrayList ----
+            // As variáveis concretas existem só aqui, porque o carregarDados não está na interface
+            ClienteRepository clienteArray = new ClienteRepository();
+            PetRepository petArray = new PetRepository();
+            ServicoRepository servicoArray = new ServicoRepository();
+            ServicoPrestadoRepository servicoPrestadoArray = new ServicoPrestadoRepository();
 
-        ServicoPrestadoRepository servicoPrestadoRepository =
-                new ServicoPrestadoRepository();
+            // Carga dos dados iniciais, na ordem de dependência
+            clienteArray.carregarDados("src/main/resources/dados/clientes.txt");
+            petArray.carregarDados("src/main/resources/dados/pets.txt", clienteArray);
+            servicoArray.carregarDados("src/main/resources/dados/servicos.txt");
+            servicoPrestadoArray.carregarDados(
+                    "src/main/resources/dados/servicos_prestados.txt",
+                    petArray, servicoArray);
 
-        ServicoRepository servicoRepository =
-                new ServicoRepository();
+            // Mesmos objetos, agora vistos pela interface
+            clienteRepository = clienteArray;
+            petRepository = petArray;
+            servicoRepository = servicoArray;
+            servicoPrestadoRepository = servicoPrestadoArray;
 
-        // Carregando os dados dos arquivos
-        clienteRepository.carregarDados("src/main/resources/dados/clientes.txt");
-        petRepository.carregarDados("src/main/resources/dados/pets.txt", clienteRepository);
-        servicoRepository.carregarDados("src/main/resources/dados/servicos.txt");
-        servicoPrestadoRepository.carregarDados(
-                "src/main/resources/dados/servicos_prestados.txt",
-                petRepository, servicoRepository);
+            // clienteRepository = new ClienteRepositoryMySql();
+            // petRepository = new PetRepositoryMySql();
+            // servicoRepository = new ServicoRepositoryMySql();
+            // servicoPrestadoRepository = new ServicoPrestadoRepositoryMySql();1
 
-        // Criando a camada de serviço, que recebe o repository
+        } catch (RuntimeException e) {
+            // Falha na carga ou na conexão: avisa e encerra
+            System.err.println("Erro ao iniciar o sistema: " + e.getMessage());
+            return;
+        }
+
+        // Camada de serviço, que recebe o repository
         ServicoPrestadoService servicoPrestadoService =
                 new ServicoPrestadoService(servicoPrestadoRepository);
 
@@ -59,7 +78,7 @@ public class Main {
                         servicoRepository,
                         servicoPrestadoService);
 
-        // Criando as classes de interface do usuário (UIs) informando a classe de controller que ela deve manipular
+        // Criando as UIs informando o controller que cada uma deve manipular
         EntradaCmd entrada = new EntradaCmd();
         UiCmdCliente uiCmdCliente = new UiCmdCliente(entrada, clienteController);
         UiCmdPet uiCmdPet = new UiCmdPet(entrada, clienteController, petController);
@@ -70,8 +89,8 @@ public class Main {
                 servicoPrestadoController
         );
 
-        // Criando a classe de interface do usuário principal (UI principal) informando as classes de UIs que ela deve manipular
-        UI_Cmd UICmd =
+        // Criando a UI principal, que recebe as UIs de cada menu
+        UI_Cmd uiCmd =
                 new UI_Cmd(
                         entrada,
                         uiCmdServico,
@@ -81,6 +100,6 @@ public class Main {
                 );
 
         // Iniciando a execução do programa
-        UICmd.iniciar();
+        uiCmd.iniciar();
     }
 }

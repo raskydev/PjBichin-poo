@@ -37,3 +37,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+/.idea/inspectionProfiles/Project_Default.xml
+/src/main/resources/dados/pets.txt
+/src/main/resources/dados/servicos.txt
+/src/main/resources/dados/servicos_prestados.txt
