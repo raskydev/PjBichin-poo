@@ -84,7 +84,11 @@ public class UiCmdServico {
                 externo.setValorTerceirizado(entrada.lerValor("Digite o novo valor do terceirizado: "));
             }
 
-            System.out.printf("\tServiço [%d] alterado com sucesso!\n", id);
+            if (controller.alterar(id, s)) {
+                System.out.printf("\tServiço [%d] alterado com sucesso!\n", id);
+            } else {
+                System.out.printf("\tServiço [%d] não foi alterado!\n", id);
+            }
         } else {
             System.out.printf("\tServiço [%d] não encontrado!\n", id);
         }
@@ -136,9 +140,13 @@ public class UiCmdServico {
                     valorTerceirizado = entrada.lerValor("Valor do serviço terceirizado: ");
                 }
 
-                controller.adicionar(id, descricao, valor, responsavel, valorTerceirizado);
-                System.out.printf("Serviço [%d] cadastrado com sucesso!\n", id);
-                break;
+                try {
+                    controller.adicionar(id, descricao, valor, responsavel, valorTerceirizado);
+                    System.out.printf("Serviço [%d] cadastrado com sucesso!\n", id);
+                    break;
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Erro! " + e.getMessage());
+                }
             } else {
                 System.out.println("Erro! ID já existe! Tente novamente.\n");
             }

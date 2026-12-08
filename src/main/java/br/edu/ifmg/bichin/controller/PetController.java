@@ -28,6 +28,10 @@ public class PetController {
         return repository.remover(id);
     }
 
+    public boolean alterar(int id, Pet pet) {
+        return repository.alterar(id, pet);
+    }
+
     public void adicionar(
             int id, String nome, Especie especie, String raca, LocalDate data, int clienteId) {
 

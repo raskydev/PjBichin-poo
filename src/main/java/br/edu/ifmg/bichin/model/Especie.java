@@ -5,7 +5,8 @@ public enum Especie {
     CAO("Cão"),
     GATO("Gato"),
     PASSARO("Pássaro"),
-    PEIXE("Peixe");
+    PEIXE("Peixe"),
+    COELHO("Coelho");
 
     private final String descricao;
 

@@ -28,14 +28,16 @@ public class ServicoRepositoryMySql implements Repository<Servico> {
             comando.setDouble(2, servico.getValor());
             comando.setString(3, servico.getDescricao());
 
-            if (servico instanceof ServicoExterno) {
+            if (servico instanceof ServicoExterno externo) {
                 comando.setString(4, "Externo");
-                comando.setDouble(5, ((ServicoExterno) servico).getValorTerceirizado());
+                comando.setDouble(5, externo.getValorTerceirizado());
                 comando.setNull(6, Types.VARCHAR);
-            } else {
+            } else if (servico instanceof ServicoInterno interno) {
                 comando.setString(4, "Interno");
-                comando.setString(6, ((ServicoInterno) servico).getCrmv());
-                comando.setNull(5, Types.DOUBLE);
+                comando.setString(6, interno.getCrmv());
+                comando.setNull(5, Types.DECIMAL);
+            } else {
+                throw new IllegalArgumentException("Tipo de serviço não suportado.");
             }
 
             comando.executeUpdate();
@@ -59,20 +61,24 @@ public class ServicoRepositoryMySql implements Repository<Servico> {
              PreparedStatement comando = conexao.prepareStatement(sql)) {
 
             comando.setInt(1, id);
-            ResultSet resultado = comando.executeQuery();
-            if (resultado.next()) {
-                if ("Interno".equals(resultado.getString("tipo"))) {
-                    return new ServicoInterno(
-                            resultado.getInt("id"),
-                            resultado.getString("descricao"),
-                            resultado.getDouble("valor"),
-                            resultado.getString("crmv"));
-                } else {
-                    return new ServicoExterno(
-                            resultado.getInt("id"),
-                            resultado.getString("descricao"),
-                            resultado.getDouble("valor"),
-                            resultado.getDouble("valorTerceirizado"));
+            try (ResultSet resultado = comando.executeQuery()) {
+                if (resultado.next()) {
+                    String tipo = resultado.getString("tipo");
+                    if ("Interno".equals(tipo)) {
+                        return new ServicoInterno(
+                                resultado.getInt("id"),
+                                resultado.getString("descricao"),
+                                resultado.getDouble("valor"),
+                                resultado.getString("crmv"));
+                    }
+                    if ("Externo".equals(tipo)) {
+                        return new ServicoExterno(
+                                resultado.getInt("id"),
+                                resultado.getString("descricao"),
+                                resultado.getDouble("valor"),
+                                resultado.getDouble("valorTerceirizado"));
+                    }
+                    throw new IllegalStateException("Tipo de serviço desconhecido: " + tipo);
                 }
             }
         } catch (SQLException e) {
@@ -98,20 +104,23 @@ public class ServicoRepositoryMySql implements Repository<Servico> {
              ResultSet resultado = comando.executeQuery()) {
 
             while (resultado.next()) {
-                if (resultado.getString("tipo").equals("Interno")) {
+                String tipo = resultado.getString("tipo");
+                if ("Interno".equals(tipo)) {
                     Servico servicoInterno = new ServicoInterno(
                             resultado.getInt("id"),
                             resultado.getString("descricao"),
                             resultado.getDouble("valor"),
                             resultado.getString("crmv"));
                     servicos.add(servicoInterno);
-                } else {
+                } else if ("Externo".equals(tipo)) {
                     Servico servicoExterno = new ServicoExterno(
                             resultado.getInt("id"),
                             resultado.getString("descricao"),
                             resultado.getDouble("valor"),
                             resultado.getDouble("valorTerceirizado"));
                     servicos.add(servicoExterno);
+                } else {
+                    throw new IllegalStateException("Tipo de serviço desconhecido: " + tipo);
                 }
             }
         } catch (SQLException e) {
@@ -125,23 +134,26 @@ public class ServicoRepositoryMySql implements Repository<Servico> {
     public boolean alterar(int id, Servico servico) {
         String sql = """
                 UPDATE servico
-                    SET descricao = ?, valor = ?, valorTerceirizado = ?, crmv = ?
+                    SET descricao = ?, valor = ?, tipo = ?, valorTerceirizado = ?, crmv = ?
                 WHERE id = ?
                 """;
         try (Connection conexao = Conexao.getConexao();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
 
-            if (servico instanceof ServicoInterno) {
-                comando.setNull(3, Types.DOUBLE);
-                comando.setString(4, ((ServicoInterno) servico).getCrmv());
-            } else {
-                comando.setNull(4, Types.VARCHAR);
-                comando.setDouble(3, ((ServicoExterno)servico).getValorTerceirizado());
-            }
-
             comando.setString(1, servico.getDescricao());
             comando.setDouble(2, servico.getValor());
-            comando.setInt(5, id);
+            if (servico instanceof ServicoInterno interno) {
+                comando.setString(3, "Interno");
+                comando.setNull(4, Types.DECIMAL);
+                comando.setString(5, interno.getCrmv());
+            } else if (servico instanceof ServicoExterno externo) {
+                comando.setString(3, "Externo");
+                comando.setDouble(4, externo.getValorTerceirizado());
+                comando.setNull(5, Types.VARCHAR);
+            } else {
+                throw new IllegalArgumentException("Tipo de serviço não suportado.");
+            }
+            comando.setInt(6, id);
             return comando.executeUpdate() > 0;
 
         } catch (SQLException e) {

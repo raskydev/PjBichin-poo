@@ -8,7 +8,11 @@ import br.edu.ifmg.bichin.model.Cliente;
 import br.edu.ifmg.bichin.model.Pet;
 import br.edu.ifmg.bichin.model.Servico;
 import br.edu.ifmg.bichin.model.ServicoPrestado;
-import br.edu.ifmg.bichin.repository.*;
+import br.edu.ifmg.bichin.repository.Repository;
+import br.edu.ifmg.bichin.repository.mysql.ClienteRepositoryMySql;
+import br.edu.ifmg.bichin.repository.mysql.PetRepositoryMySql;
+import br.edu.ifmg.bichin.repository.mysql.ServicoPrestadoRepositoryMySql;
+import br.edu.ifmg.bichin.repository.mysql.ServicoRepositoryMySql;
 import br.edu.ifmg.bichin.service.ServicoPrestadoService;
 import br.edu.ifmg.bichin.visao.cmd.*;
 
@@ -28,35 +32,12 @@ public class Main {
         Repository<Servico> servicoRepository;
         Repository<ServicoPrestado> servicoPrestadoRepository;
 
-        try {
-            // ---- Persistência em ArrayList ----
-            // As variáveis concretas existem só aqui, porque o carregarDados não está na interface
-            ClienteRepository clienteArray = new ClienteRepository();
-            PetRepository petArray = new PetRepository();
-            ServicoRepository servicoArray = new ServicoRepository();
-            ServicoPrestadoRepository servicoPrestadoArray = new ServicoPrestadoRepository();
-
-            // Carga dos dados iniciais, na ordem de dependência
-            clienteArray.carregarDados("src/main/resources/dados/clientes.txt");
-            petArray.carregarDados("src/main/resources/dados/pets.txt", clienteArray);
-            servicoArray.carregarDados("src/main/resources/dados/servicos.txt");
-            servicoPrestadoArray.carregarDados(
-                    "src/main/resources/dados/servicos_prestados.txt",
-                    petArray, servicoArray);
-
-            // Mesmos objetos, agora vistos pela interface
-            clienteRepository = clienteArray;
-            petRepository = petArray;
-            servicoRepository = servicoArray;
-            servicoPrestadoRepository = servicoPrestadoArray;
-
-            // clienteRepository = new ClienteRepositoryMySql();
-            // petRepository = new PetRepositoryMySql();
-            // servicoRepository = new ServicoRepositoryMySql();
-            // servicoPrestadoRepository = new ServicoPrestadoRepositoryMySql();1
-
+        try {;
+            clienteRepository = new ClienteRepositoryMySql();
+            petRepository = new PetRepositoryMySql();
+            servicoRepository = new ServicoRepositoryMySql();
+            servicoPrestadoRepository = new ServicoPrestadoRepositoryMySql(petRepository, servicoRepository);
         } catch (RuntimeException e) {
-            // Falha na carga ou na conexão: avisa e encerra
             System.err.println("Erro ao iniciar o sistema: " + e.getMessage());
             return;
         }

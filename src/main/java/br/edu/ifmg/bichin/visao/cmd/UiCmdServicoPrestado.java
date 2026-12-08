@@ -34,7 +34,8 @@ public class UiCmdServicoPrestado {
         ArrayList<ServicoPrestado> servicos = controller.buscarPorPeriodo(inicio, fim);
 
         if (!servicos.isEmpty()) {
-            System.out.println("Listando todos os serviços prestados de " + inicio + " até " + fim + ": ");
+            System.out.println("Listando todos os serviços prestados de " +
+                    inicio.format(FORMATO_DATA) + " até " + fim.format(FORMATO_DATA) + ": ");
             System.out.printf("%-4s %-30s %-15s %-15s %-15s\n",
                     "ID", "Descrição", "Valor cobrado", "Nome pet", "Data");
 
@@ -44,7 +45,7 @@ public class UiCmdServicoPrestado {
                         servicos.get(i).getServico().getDescricao(),
                         servicos.get(i).getValorCobrado(),
                         servicos.get(i).getPet().getNome(),
-                        servicos.get(i).getData());
+                        servicos.get(i).getData().format(FORMATO_DATA));
             }
         } else {
             System.out.println("Nenhum serviço prestado foi realizado no período informado!");

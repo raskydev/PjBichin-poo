@@ -57,21 +57,21 @@ public class PetRepositoryMySql implements Repository<Pet> {
              PreparedStatement comando = conexao.prepareStatement(sql)) {
 
             comando.setInt(1, id);
-            ResultSet resultado = comando.executeQuery();
+            try (ResultSet resultado = comando.executeQuery()) {
+                if (resultado.next()) {
+                    Cliente cliente = new Cliente(
+                            resultado.getInt("cli_id"),
+                            resultado.getString("cli_nome"),
+                            resultado.getString("cli_telefone"));
 
-            if (resultado.next()) {
-                Cliente cliente = new Cliente(
-                        resultado.getInt("cli_id"),
-                        resultado.getString("cli_nome"),
-                        resultado.getString("cli_telefone"));
-
-                return new Pet(
-                        resultado.getInt("id"),
-                        resultado.getString("nome"),
-                        Especie.valueOf(resultado.getString("especie")),
-                        resultado.getString("raca"),
-                        cliente,
-                        resultado.getObject("nascimento", LocalDate.class));
+                    return new Pet(
+                            resultado.getInt("id"),
+                            resultado.getString("nome"),
+                            Especie.valueOf(resultado.getString("especie")),
+                            resultado.getString("raca"),
+                            cliente,
+                            resultado.getObject("nascimento", LocalDate.class));
+                }
             }
 
         } catch (SQLException e) {
@@ -122,7 +122,7 @@ public class PetRepositoryMySql implements Repository<Pet> {
     public boolean alterar(int id, Pet pet) {
         String sql = """
                 UPDATE pet
-                    SET nome = ?, especie = ?, raca = ?, nascimento = ?
+                    SET nome = ?, especie = ?, raca = ?, nascimento = ?, cliente_id = ?
                 WHERE
                     id = ?
                 """;
@@ -133,7 +133,8 @@ public class PetRepositoryMySql implements Repository<Pet> {
             comando.setString(2, pet.getEspecie().name());
             comando.setString(3, pet.getRaca());
             comando.setObject(4, pet.getNascimento());
-            comando.setInt(5, id);
+            comando.setInt(5, pet.getCliente().getId());
+            comando.setInt(6, id);
             return comando.executeUpdate() > 0;
 
         } catch (SQLException e) {

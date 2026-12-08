@@ -101,7 +101,11 @@ public class UiCmdCliente {
             c.setNome(novoNome);
             c.setTelefone(novoTelefone);
 
-            System.out.printf("\tCliente [%d] alterado com sucesso!\n", id);
+            if (controller.alterar(id, c)) {
+                System.out.printf("\tCliente [%d] alterado com sucesso!\n", id);
+            } else {
+                System.out.printf("\tCliente [%d] não foi alterado!\n", id);
+            }
         } else {
             System.out.printf("\tCliente [%d] não encontrado!\n", id);
         }

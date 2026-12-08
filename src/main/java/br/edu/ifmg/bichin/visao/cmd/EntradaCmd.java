@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 // Essa parte foi desenvolvida além da especifiação do trabalho, que visa evitar o famoso Ctrl+C e Ctrl+V de código
 public class EntradaCmd {
-    static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/uuuu")
+    public static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/uuuu")
             .withResolverStyle(ResolverStyle.STRICT);
     // Para que datas impossíveis sejam recusadas, eg: 30/02, foi utilizado
     // ResolverStyle.STRICT

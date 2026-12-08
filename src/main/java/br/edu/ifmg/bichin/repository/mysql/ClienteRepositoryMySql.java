@@ -48,11 +48,12 @@ public class ClienteRepositoryMySql implements Repository<Cliente> {
              PreparedStatement comando = conexao.prepareStatement(sql)) {
 
             comando.setInt(1, id);
-            ResultSet resultado = comando.executeQuery();
-            if (resultado.next()) {
-                return new Cliente(resultado.getInt("id"),
-                        resultado.getString("nome"),
-                        resultado.getString("telefone"));
+            try (ResultSet resultado = comando.executeQuery()) {
+                if (resultado.next()) {
+                    return new Cliente(resultado.getInt("id"),
+                            resultado.getString("nome"),
+                            resultado.getString("telefone"));
+                }
             }
 
         } catch (SQLException e) {

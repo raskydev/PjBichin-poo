@@ -26,6 +26,10 @@ public class ClienteController {
         return repository.listar();
     }
 
+    public boolean alterar(int id, Cliente cliente) {
+        return repository.alterar(id, cliente);
+    }
+
     // Modificação: Se há pets ainda associados ao cliente, não deixa excluir o cliente
     public boolean remover(int id) {
         ArrayList<Pet> pets = petRepository.listar();

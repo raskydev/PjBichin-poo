@@ -157,7 +157,11 @@ public class UiCmdPet {
             p.setRaca(novaRaca);
             p.setNascimento(novaData);
 
-            System.out.printf("\tPet [%d] alterado com sucesso!\n", id);
+            if (controller.alterar(id, p)) {
+                System.out.printf("\tPet [%d] alterado com sucesso!\n", id);
+            } else {
+                System.out.printf("\tPet [%d] não foi alterado!\n", id);
+            }
         } else {
             System.out.printf("\tPet [%d] não encontrado!\n", id);
         }

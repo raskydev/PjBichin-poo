@@ -53,13 +53,22 @@ public class ServicoPrestadoController {
             double valor,
             LocalDate data) {
 
-        Pet p = repositoryPet.buscarPorId(idPet);
-        Servico s = repositoryServico.buscarPorId(idServico);
-
-        if (service.buscarPorId(id) == null && p != null && s != null) {
-            ServicoPrestado sp = new ServicoPrestado(id, s, valor, p, data);
-            service.adicionar(sp);
+        if (service.buscarPorId(id) != null) {
+            throw new IllegalArgumentException("Já existe um serviço prestado com o ID " + id + ".");
         }
+
+        Pet p = repositoryPet.buscarPorId(idPet);
+        if (p == null) {
+            throw new IllegalArgumentException("O pet " + idPet + " não existe.");
+        }
+
+        Servico s = repositoryServico.buscarPorId(idServico);
+        if (s == null) {
+            throw new IllegalArgumentException("O serviço " + idServico + " não existe.");
+        }
+
+        ServicoPrestado sp = new ServicoPrestado(id, s, valor, p, data);
+        service.adicionar(sp);
     }
 
     public ArrayList<ServicoPrestado> buscarPorCliente(Cliente cliente) {

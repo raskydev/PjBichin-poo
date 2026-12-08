@@ -3,7 +3,7 @@ package br.edu.ifmg.bichin.service;
 import br.edu.ifmg.bichin.model.Cliente;
 import br.edu.ifmg.bichin.model.Pet;
 import br.edu.ifmg.bichin.model.ServicoPrestado;
-import br.edu.ifmg.bichin.repository.ServicoPrestadoRepository;
+import br.edu.ifmg.bichin.repository.Repository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -18,6 +18,9 @@ public class ServicoPrestadoService {
 
     // Regras de negócio: sem data no passado e sem valor negativo
     public void adicionar(ServicoPrestado servicoPrestado) throws IllegalArgumentException {
+        if (servicoPrestado == null || servicoPrestado.getData() == null) {
+            throw new IllegalArgumentException("A data do serviço prestado é obrigatória!");
+        }
 
         if (servicoPrestado.getData().isBefore(LocalDate.now())) {
             throw new IllegalArgumentException(
@@ -27,7 +30,7 @@ public class ServicoPrestadoService {
 
         if (servicoPrestado.getValorCobrado() < 0) {
             throw new IllegalArgumentException(
-                    "O valor cobrado não pode ser negativo!");
+                    "O valor cobrado deve ser um número não negativo!");
         }
 
         repository.adicionar(servicoPrestado);

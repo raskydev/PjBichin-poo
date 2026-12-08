@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.util.Objects;
 
+import static br.edu.ifmg.bichin.visao.cmd.EntradaCmd.FORMATO_DATA;
+
 public class Pet {
     private int id;
     private String nome;
@@ -67,7 +69,7 @@ public class Pet {
                 "\n\tEspécie: " + especie +
                 "\n\tRaça: " + raca +
                 "\n\tCliente: " + cliente +
-                "\n\tNascimento: " + nascimento +
+                "\n\tNascimento: " + nascimento.format(FORMATO_DATA) +
                 "\n\tIdade: " + getIdade() + " anos" +
                 "\n}";
     }
