@@ -3,7 +3,7 @@ package br.edu.ifmg.bichin.service;
 import br.edu.ifmg.bichin.model.Cliente;
 import br.edu.ifmg.bichin.model.Pet;
 import br.edu.ifmg.bichin.model.ServicoPrestado;
-import br.edu.ifmg.bichin.repository.Repository;
+import br.edu.ifmg.bichin.repository.ServicoPrestadoRepository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
