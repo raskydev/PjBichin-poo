@@ -1,19 +1,18 @@
 package br.edu.ifmg.bichin.controller;
 
 import br.edu.ifmg.bichin.model.Servico;
-import br.edu.ifmg.bichin.repository.ServicoRepository;
+import br.edu.ifmg.bichin.repository.Repository;
 import br.edu.ifmg.bichin.model.ServicoExterno;
 import br.edu.ifmg.bichin.model.ServicoInterno;
 
 import java.util.ArrayList;
 
 public class ServicoController {
-    private ServicoRepository repository;
+    private Repository<Servico> repository;
 
-    public ServicoController(ServicoRepository repository) {
+    public ServicoController(Repository<Servico> repository) {
         this.repository = repository;
     }
-
 
     public boolean remover(int id) {
         return repository.remover(id);
