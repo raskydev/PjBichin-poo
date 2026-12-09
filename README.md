@@ -1,25 +1,57 @@
-# PjBichin-poo
+# PjBichin - Sistema de Gestão para Pet Shop (POO)
 
-## Requisitos
+Aplicação Java desenvolvida para a disciplina de Programação Orientada a Objetos (POO) com foco no gerenciamento de um pet shop utilizando persistência de dados em MySQL.
 
-- Java 21
-- Maven 3.8 ou superior
-- MySQL 8.0.16 ou superior
+---
 
-## Preparar o banco de dados
+## Pré-requisitos
 
-Execute `src/main/resources/schema.sql` em uma instância MySQL. O script cria o banco `petshop` e as tabelas necessárias usando `IF NOT EXISTS`; ele não apaga nem substitui tabelas ou registros existentes. Se já houver tabelas com outra estrutura, faça backup e ajuste-as manualmente antes de executar a aplicação.
+Antes de começar, certifique-se de ter instalado em sua máquina:
 
-Configure as credenciais sem gravá-las no código. A aplicação aceita estas variáveis de ambiente:
+- Java JDK: Versão 21 ou superior
+- Apache Maven: Versão 3.8 ou superior
+- MySQL Server: Versão 8.0.16 ou superior
 
-| Variável | Uso |
-| --- | --- |
-| `BICHIN_DB_URL` | URL JDBC; padrão: `jdbc:mysql://localhost:3306/petshop` |
-| `BICHIN_DB_USER` | Usuário do MySQL (obrigatório) |
-| `BICHIN_DB_PASSWORD` | Senha do MySQL (obrigatória; pode ser vazia) |
+---
 
-Também é possível usar as propriedades Java `bichin.db.url`, `bichin.db.user` e `bichin.db.password`, que têm precedência sobre as variáveis de ambiente.
+## Configuração do Banco de Dados
 
-## Executar
+A aplicação utiliza o MySQL para persistência. Por padrão, o sistema espera as seguintes credenciais de conexão:
 
-Abra o projeto Maven na IDE, configure as variáveis de ambiente acima para a execução e execute `br.edu.ifmg.bichin.Main`. A aplicação usa persistência MySQL e não importa automaticamente os arquivos de exemplo em `src/main/resources/dados/`.
+| Parâmetro | Valor Padrão |
+| :--- | :--- |
+| Banco de dados | `petshop` |
+| URL JDBC | `jdbc:mysql://localhost:3306/petshop` |
+| Usuário | `root` |
+| Senha | `root` |
+
+> Nota: Caso a sua instância local do MySQL utilize outra porta, usuário ou senha, atualize os dados na classe ou arquivo de configuração de conexão do projeto antes de executá-lo.
+
+### Inicializando o Schema e Dados de Exemplo
+
+1. Certifique-se de que o serviço do MySQL está em execução.
+2. Execute o script localizado em `src/main/resources/petshop_criacao.sql` no seu cliente MySQL (Workbench, DBeaver ou terminal):
+
+   mysql -u root -p < src/main/resources/petshop_criacao.sql
+
+3. O que o script faz:
+    - Cria o banco de dados `petshop` e suas tabelas utilizando `IF NOT EXISTS` (ele não apaga nem sobrescreve tabelas ou registros já existentes).
+    - Popula as tabelas com dados iniciais de exemplo para testes imediatos.
+
+> Atenção: Se você já possui um banco chamado `petshop` com estrutura diferente, faça um backup e ajuste as tabelas manualmente antes de rodar o sistema.
+
+---
+
+## Como Executar
+
+### Via IDE (IntelliJ, Eclipse, VS Code, NetBeans)
+1. Importe o projeto como um Projeto Maven existente.
+2. Aguarde o Maven baixar as dependências definidas no `pom.xml`.
+3. Localize e execute a classe principal:
+
+   br.edu.ifmg.bichin.Main
+
+### Via Terminal (Maven)
+Na raiz do projeto, compile e execute a aplicação com o comando:
+
+    mvn clean compile exec:java -Dexec.mainClass="br.edu.ifmg.bichin.Main"

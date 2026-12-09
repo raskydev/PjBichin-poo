@@ -32,7 +32,8 @@ public class Main {
         Repository<Servico> servicoRepository;
         Repository<ServicoPrestado> servicoPrestadoRepository;
 
-        try {;
+        // Tentativa de inicialização dos repositórios com MySql
+        try {
             clienteRepository = new ClienteRepositoryMySql();
             petRepository = new PetRepositoryMySql();
             servicoRepository = new ServicoRepositoryMySql();
@@ -64,11 +65,12 @@ public class Main {
         UiCmdCliente uiCmdCliente = new UiCmdCliente(entrada, clienteController);
         UiCmdPet uiCmdPet = new UiCmdPet(entrada, clienteController, petController);
         UiCmdServico uiCmdServico = new UiCmdServico(entrada, servicoController);
-        UiCmdServicoPrestado menuServicoPrestado = new UiCmdServicoPrestado(
-                entrada,
-                clienteController,
-                servicoPrestadoController
-        );
+        UiCmdServicoPrestado menuServicoPrestado =
+                new UiCmdServicoPrestado(
+                    entrada,
+                    clienteController,
+                    servicoPrestadoController
+            );
 
         // Criando a UI principal, que recebe as UIs de cada menu
         UI_Cmd uiCmd =
