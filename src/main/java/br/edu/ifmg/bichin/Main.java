@@ -36,7 +36,7 @@ public class Main {
             clienteRepository = new ClienteRepositoryMySql();
             petRepository = new PetRepositoryMySql();
             servicoRepository = new ServicoRepositoryMySql();
-            servicoPrestadoRepository = new ServicoPrestadoRepositoryMySql(petRepository, servicoRepository);
+            servicoPrestadoRepository = new ServicoPrestadoRepositoryMySql();
         } catch (RuntimeException e) {
             System.err.println("Erro ao iniciar o sistema: " + e.getMessage());
             return;
