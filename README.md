@@ -32,13 +32,14 @@ A aplicação utiliza o MySQL para persistência. Por padrão, o sistema espera 
 1. Certifique-se de que o serviço do MySQL está em execução.
 2. Execute o script localizado em `src/main/resources/petshop_criacao.sql` no seu cliente MySQL (Workbench, DBeaver ou terminal):
 
-   mysql -u root -p < src/main/resources/petshop_criacao.sql
+    mysql -u root -p < src/main/resources/petshop_criacao.sql
 
 3. O que o script faz:
-    - Cria o banco de dados `petshop` e suas tabelas utilizando `IF NOT EXISTS` (ele não apaga nem sobrescreve tabelas ou registros já existentes).
-    - Popula as tabelas com dados iniciais de exemplo para testes imediatos.
+   - Cria o banco de dados `petshop` caso ainda não exista (`CREATE SCHEMA IF NOT EXISTS`).
+   - Recria do zero as tabelas `cliente`, `pet`, `servico` e `servico_prestado` (utilizando `DROP TABLE IF EXISTS` antes de cada criação).
+   - Popula as tabelas com registros iniciais de exemplo para testes imediatos.
 
-> Atenção: Se você já possui um banco chamado `petshop` com estrutura diferente, faça um backup e ajuste as tabelas manualmente antes de rodar o sistema.
+> Atenção: Como o script contém comandos `DROP TABLE IF EXISTS`, qualquer dado existente nas tabelas `cliente`, `pet`, `servico` e `servico_prestado` do banco `petshop` será apagado e substituído pelos dados de exemplo. Faça backup antes de executar caso já tenha dados importantes salvos.
 
 ---
 
