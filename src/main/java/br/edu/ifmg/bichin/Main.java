@@ -15,6 +15,8 @@ import br.edu.ifmg.bichin.repository.mysql.ServicoPrestadoRepositoryMySql;
 import br.edu.ifmg.bichin.repository.mysql.ServicoRepositoryMySql;
 import br.edu.ifmg.bichin.service.ServicoPrestadoService;
 import br.edu.ifmg.bichin.visao.cmd.*;
+import br.edu.ifmg.bichin.visao.gui.GuiPrincipal;
+import javax.swing.SwingUtilities;
 
 /*
     Trabalho prático - Programação Orientada a Objetos
@@ -60,29 +62,41 @@ public class Main {
                         servicoRepository,
                         servicoPrestadoService);
 
-        // Criando as UIs informando o controller que cada uma deve manipular
+                // A camada de visão é a única que muda: o usuário escolhe a interface
         EntradaCmd entrada = new EntradaCmd();
-        UiCmdCliente uiCmdCliente = new UiCmdCliente(entrada, clienteController);
-        UiCmdPet uiCmdPet = new UiCmdPet(entrada, clienteController, petController);
-        UiCmdServico uiCmdServico = new UiCmdServico(entrada, servicoController);
-        UiCmdServicoPrestado menuServicoPrestado =
-                new UiCmdServicoPrestado(
-                    entrada,
-                    clienteController,
-                    servicoPrestadoController
-            );
+        int opcaoInterface = entrada.lerInteiro(
+                "Escolha a interface: 1) Linha de comando ou 2) Gráfica: ");
 
-        // Criando a UI principal, que recebe as UIs de cada menu
-        UI_Cmd uiCmd =
-                new UI_Cmd(
-                        entrada,
-                        uiCmdServico,
-                        uiCmdPet,
-                        uiCmdCliente,
-                        menuServicoPrestado
-                );
+        if (opcaoInterface == 2) {
+            // Interface gráfica: recebe os mesmos controllers da linha de comando
+            SwingUtilities.invokeLater(() ->
+                    new GuiPrincipal(
+                            clienteController,
+                            petController,
+                            servicoController,
+                            servicoPrestadoController
+                    ).iniciar());
+        } else {
+            // Interface em linha de comando
+            UiCmdCliente uiCmdCliente = new UiCmdCliente(entrada, clienteController);
+            UiCmdPet uiCmdPet = new UiCmdPet(entrada, clienteController, petController);
+            UiCmdServico uiCmdServico = new UiCmdServico(entrada, servicoController);
+            UiCmdServicoPrestado menuServicoPrestado =
+                    new UiCmdServicoPrestado(
+                            entrada,
+                            clienteController,
+                            servicoPrestadoController
+                    );
 
-        // Iniciando a execução do programa
-        uiCmd.iniciar();
+            UI_Cmd uiCmd =
+                    new UI_Cmd(
+                            entrada,
+                            uiCmdServico,
+                            uiCmdPet,
+                            uiCmdCliente,
+                            menuServicoPrestado
+                    );
+            uiCmd.iniciar();
+        }
     }
 }

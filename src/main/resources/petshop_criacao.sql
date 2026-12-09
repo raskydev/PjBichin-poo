@@ -35,7 +35,7 @@ DROP TABLE IF EXISTS `petshop`.`pet` ;
 CREATE TABLE IF NOT EXISTS `petshop`.`pet` (
   `id` INT NOT NULL,
   `nome` VARCHAR(100) NOT NULL,
-  `especie` ENUM("CAO", "GATO", "PASSARO", "PEIXE", "COELHO") NOT NULL,
+  `especie` ENUM("CAO", "GATO", "PASSARO", "PEIXE", ) NOT NULL,
   `raca` VARCHAR(45) NOT NULL,
   `nascimento` DATE NOT NULL,
   `cliente_id` INT NOT NULL,
@@ -116,7 +116,7 @@ USE `petshop`;
 INSERT INTO `petshop`.`pet` (`id`, `nome`, `especie`, `raca`, `nascimento`, `cliente_id`) VALUES (1, 'Rex', 'CAO', 'Labrador', '2020-05-10', 1);
 INSERT INTO `petshop`.`pet` (`id`, `nome`, `especie`, `raca`, `nascimento`, `cliente_id`) VALUES (2, 'Mia', 'GATO', 'Siamês', '2021-08-22', 2);
 INSERT INTO `petshop`.`pet` (`id`, `nome`, `especie`, `raca`, `nascimento`, `cliente_id`) VALUES (3, 'Piu', 'PASSARO', 'Calopsita', '2023-01-15', 1);
-INSERT INTO `petshop`.`pet` (`id`, `nome`, `especie`, `raca`, `nascimento`, `cliente_id`) VALUES (4, 'Bidu', 'COELHO', 'Anão', '2022-03-03', 2);
+INSERT INTO `petshop`.`pet` (`id`, `nome`, `especie`, `raca`, `nascimento`, `cliente_id`) VALUES (4, 'Bidu', '', 'Anão', '2022-03-03', 2);
 INSERT INTO `petshop`.`pet` (`id`, `nome`, `especie`, `raca`, `nascimento`, `cliente_id`) VALUES (5, 'Peixonauta', 'PEIXE', 'Beta', '2026-03-12', 3);
 
 COMMIT;

@@ -16,7 +16,7 @@ public class Conexao {
                 try {
                     String url = "jdbc:mysql://localhost:3306/petshop";
                     String usuario = "root";
-                    String senha = "1234";
+                    String senha = "root";
                     conexao = DriverManager.getConnection(url, usuario, senha);
                     System.out.println("Conectado ao MySQL!");
 
