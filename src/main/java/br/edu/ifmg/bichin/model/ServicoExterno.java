@@ -38,3 +38,4 @@ public class ServicoExterno extends Servico {
                 "\n]";
     }
 }
+// sobreescreve o toString para exibir os daods especificos de cada tipo

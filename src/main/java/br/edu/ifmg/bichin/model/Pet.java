@@ -42,6 +42,7 @@ public class Pet {
         this.cliente = cliente;
     }
 
+    //calcula a idade dinamicamente usando Period.between
     public int getIdade() {
         return Period.between(this.nascimento, LocalDate.now()).getYears();
     }

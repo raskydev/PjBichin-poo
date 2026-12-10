@@ -1,8 +1,8 @@
 package br.edu.ifmg.bichin.model;
 
 import java.util.Objects;
-
-public abstract class Servico {
+                                    //classe abstrata  
+public abstract class Servico {     //nâo pode ser instanciada diretamente pelo new Service()
     private String descricao;
     private int id;
     private double valor;

@@ -28,13 +28,15 @@ import javax.swing.SwingUtilities;
 public class Main {
     public static void main(String[] args) {
 
-        // Repositórios declarados pela interface
+        // declara os 4 Repositórios usando a  interface generica Repository<T>
         Repository<Cliente> clienteRepository;
         Repository<Pet> petRepository;
         Repository<Servico> servicoRepository;
         Repository<ServicoPrestado> servicoPrestadoRepository;
 
         // Tentativa de inicialização dos repositórios com MySql
+        //se ocorrer algum erro, o programa é encerrado com mensagem de erro
+        // e encerra o main com return
         try {
             clienteRepository = new ClienteRepositoryMySql();
             petRepository = new PetRepositoryMySql();
@@ -45,11 +47,15 @@ public class Main {
             return;
         }
 
-        // Camada de serviço, que recebe o repository
+        //cadeia de dependencias
+        //programar pela interface Repository<T> e Service, e não pelas classes concretas
+        //o sistema n fica limitado a uma implementação específica 
+        // Camada de serviço, que recebe o servicoPrestadoRepository
         ServicoPrestadoService servicoPrestadoService =
                 new ServicoPrestadoService(servicoPrestadoRepository);
 
         // Criando os objetos das classes controllers
+        //recebe seus respectivos repositórios e serviços
         ClienteController clienteController =
                 new ClienteController(clienteRepository, petRepository);
         PetController petController =
@@ -62,7 +68,7 @@ public class Main {
                         servicoRepository,
                         servicoPrestadoService);
 
-                // A camada de visão é a única que muda: o usuário escolhe a interface
+                //apenas a camada de visão muda conforme a escolha do usuário, recebendo os mesmos controllers já instanciados
         EntradaCmd entrada = new EntradaCmd();
         int opcaoInterface = entrada.lerInteiro(
                 "Escolha a interface: 1) Linha de comando ou 2) Gráfica: ");

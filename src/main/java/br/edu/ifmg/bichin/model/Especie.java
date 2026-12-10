@@ -1,6 +1,8 @@
 package br.edu.ifmg.bichin.model;
 
-// Espécies de pequeno porte aceitas pelo petshop 
+// Espécies de pequeno porte aceitas pelo petshop
+//evitando erros de digitação 
+//Cada constante guarda uma descricao formatada com acento 
 public enum Especie {
     CAO("Cão"),
     GATO("Gato"),
